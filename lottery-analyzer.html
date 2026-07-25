@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拼搏开机号 · 易红试机号 — 福彩3D/排列三/排列5 数据分析预测</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #0a0e17;
+    --card: #111827;
+    --card2: #1a1f2e;
+    --border: #1e293b;
+    --gold: #f0b90b;
+    --gold2: #c99a0a;
+    --red: #ef4444;
+    --blue: #3b82f6;
+    --green: #22c55e;
+    --cyan: #06b6d4;
+    --purple: #a855f7;
+    --text: #e2e8f0;
+    --text2: #94a3b8;
+    --gradient: linear-gradient(135deg, #f0b90b 0%, #e88a0c 50%, #d4380d 100%);
+    --gradient2: linear-gradient(135deg, #3b82f6 0%, #a855f7 100%);
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ========== 粒子背景 ========== */
+  .particles {
+    position: fixed; top:0; left:0; width:100%; height:100%;
+    pointer-events: none; z-index:0; overflow:hidden;
+  }
+  .particle {
+    position: absolute;
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: floatUp 6s infinite ease-in;
+    opacity: 0;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    20% { opacity: 0.7; }
+    80% { opacity: 0.3; }
+    100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+  }
+
+  /* ========== 导航栏 ========== */
+  .navbar {
+    position: sticky; top:0; z-index:100;
+    background: rgba(10,14,23,0.85); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 60px;
+  }
+  .nav-brand {
+    font-size: 20px; font-weight: 800;
+    background: var(--gradient); -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent; background-clip: text;
+    letter-spacing: 2px;
+  }
+  .nav-links { display:flex; gap:8px; flex-wrap:wrap; }
+  .nav-links a {
+    color: var(--text2); text-decoration: none;
+    padding: 6px 14px; border-radius: 8px; font-size: 13px;
+    transition: all 0.25s;
+  }
+  .nav-links a:hover, .nav-links a.active {
+    color: var(--gold); background: rgba(240,185,11,0.1);
+  }
+
+  /* ========== 布局 ========== */
+  .main { position:relative; z-index:1; max-width: 1320px; margin:0 auto; padding: 20px 24px 40px; }
+
+  /* ========== Hero ========== */
+  .hero {
+    text-align: center; padding: 50px 20px 40px;
+    background: radial-gradient(ellipse at 50% 0%, rgba(240,185,11,0.08) 0%, transparent 60%);
+    border-radius: 0 0 24px 24px; margin-bottom: 24px;
+  }
+  .hero-badge {
+    display: inline-block; padding: 6px 16px;
+    border: 1px solid rgba(240,185,11,0.35); border-radius: 20px;
+    font-size: 13px; color: var(--gold); letter-spacing: 1px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 48px); font-weight: 900;
+    line-height: 1.25; margin-bottom: 12px;
+  }
+  .hero h1 .g { background:var(--gradient); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .hero h1 .b { background:var(--gradient2); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+  .hero p {
+    color: var(--text2); font-size: 16px; max-width: 600px; margin: 0 auto 24px;
+  }
+  .hero-cta {
+    display: flex; gap:12px; justify-content: center; flex-wrap: wrap;
+  }
+  .btn {
+    padding: 12px 28px; border-radius: 12px; font-size: 15px; font-weight: 600;
+    cursor: pointer; border: none; transition: all 0.3s; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-gold {
+    background: var(--gradient); color: #1a1a1a;
+    box-shadow: 0 4px 20px rgba(240,185,11,0.3);
+  }
+  .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 6px 30px rgba(240,185,11,0.45); }
+  .btn-outline {
+    background: transparent; color: var(--text);
+    border: 1.5px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ========== 服务卡片三连 ========== */
+  .services { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 32px; }
+  .service-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 24px;
+    transition: all 0.3s; position: relative; overflow: hidden;
+  }
+  .service-card:hover { border-color: var(--gold); transform: translateY(-3px); box-shadow: 0 8px 32px rgba(240,185,11,0.08); }
+  .service-card .icon {
+    width: 48px; height: 48px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; margin-bottom: 14px;
+  }
+  .service-card h3 { font-size: 17px; margin-bottom: 6px; }
+  .service-card p { color: var(--text2); font-size: 13px; line-height: 1.7; }
+  .icon-gold { background: rgba(240,185,11,0.15); color: var(--gold); }
+  .icon-blue { background: rgba(59,130,246,0.15); color: var(--blue); }
+  .icon-red { background: rgba(239,68,68,0.15); color: var(--red); }
+
+  /* ========== 彩种选择 ========== */
+  .lottery-tabs {
+    display: flex; gap: 4px; background: var(--card);
+    border-radius: 12px; padding: 4px; margin-bottom: 20px;
+    border: 1px solid var(--border);
+  }
+  .lottery-tab {
+    flex:1; padding: 10px 16px; text-align: center;
+    border-radius: 10px; cursor: pointer; transition: all 0.25s;
+    font-size: 14px; font-weight: 600; color: var(--text2);
+    border: none; background: none;
+  }
+  .lottery-tab.active { background: var(--card2); color: var(--gold); box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+
+  /* ========== 通用卡片 ========== */
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 20px;
+    margin-bottom: 16px;
+  }
+  .card-header {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 16px; flex-wrap: wrap; gap: 8px;
+  }
+  .card-title { font-size: 16px; font-weight: 700; }
+
+  /* ========== 最新开奖 ========== */
+  .latest-draw {
+    display: flex; gap: 20px; flex-wrap: wrap; align-items: center;
+    padding: 8px 0;
+  }
+  .draw-issue {
+    font-size: 13px; color: var(--text2);
+    background: var(--card2); padding: 4px 12px; border-radius: 6px;
+  }
+  .draw-date { font-size: 13px; color: var(--text2); }
+  .num-ball {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 44px; height: 44px; border-radius: 50%;
+    font-size: 18px; font-weight: 800; color: #fff;
+    background: var(--gradient);
+    box-shadow: 0 3px 12px rgba(240,185,11,0.3);
+    margin: 0 3px;
+  }
+  .num-ball.special {
+    background: var(--gradient2);
+    box-shadow: 0 3px 12px rgba(168,85,247,0.3);
+  }
+  .num-ball.small {
+    width: 36px; height: 36px; font-size: 15px; margin: 0 2px;
+  }
+
+  /* ========== 图表区 ========== */
+  .charts-row {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 16px; margin-bottom: 16px;
+  }
+  .chart-wrapper {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 16px;
+    position: relative;
+  }
+  .chart-wrapper h4 { font-size: 14px; margin-bottom: 10px; color: var(--text2); }
+  .chart-wrapper canvas { max-height: 240px; }
+
+  /* ========== 预测面板 ========== */
+  .prediction-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+  }
+  .pred-card {
+    background: var(--card2); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px;
+  }
+  .pred-label { font-size: 12px; color: var(--text2); margin-bottom: 4px; }
+  .pred-value { font-size: 22px; font-weight: 800; }
+  .pred-value.red { color: var(--red); }
+  .pred-value.blue { color: var(--blue); }
+  .pred-value.gold { color: var(--gold); }
+  .pred-remark { font-size: 12px; color: var(--text2); margin-top: 4px; }
+
+  /* ========== 走势表 ========== */
+  .trend-table { width:100%; border-collapse: collapse; font-size: 13px; }
+  .trend-table th {
+    padding: 10px 6px; text-align: center; color: var(--text2);
+    font-weight: 600; border-bottom: 2px solid var(--border);
+    position: sticky; top: 0; background: var(--card); z-index: 2;
+  }
+  .trend-table td {
+    padding: 8px 4px; text-align: center;
+    border-bottom: 1px solid rgba(30,41,59,0.5);
+  }
+  .trend-table tr:hover td { background: rgba(240,185,11,0.04); }
+  .cell-hit { background: rgba(240,185,11,0.2) !important; border-radius: 3px; font-weight: 700; color: var(--gold); }
+  .cell-miss { color: var(--text2); }
+
+  /* ========== 分析标签 ========== */
+  .tag {
+    display: inline-block; padding: 2px 8px; border-radius: 4px;
+    font-size: 11px; font-weight: 600;
+  }
+  .tag-hot { background: rgba(239,68,68,0.2); color: #f87171; }
+  .tag-warm { background: rgba(240,185,11,0.2); color: #facc15; }
+  .tag-cold { background: rgba(59,130,246,0.2); color: #60a5fa; }
+
+  /* ========== 加载/状态 ========== */
+  .loading {
+    display:flex; align-items:center; justify-content:center;
+    padding: 40px; color: var(--text2);
+  }
+  .spinner {
+    width: 28px; height: 28px; border: 3px solid var(--border);
+    border-top-color: var(--gold); border-radius: 50%;
+    animation: spin 0.8s linear infinite; margin-right: 10px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .empty-state { text-align: center; padding: 40px; color: var(--text2); }
+
+  /* ========== 页脚 ========== */
+  .footer {
+    text-align: center; padding: 32px 20px;
+    border-top: 1px solid var(--border); color: var(--text2);
+    font-size: 13px;
+  }
+  .footer a { color: var(--gold); text-decoration: none; }
+
+  /* ========== 联系方式条 ========== */
+  .contact-bar {
+    display: flex; align-items: center; gap: 24px; flex-wrap: wrap;
+    justify-content: center; margin-top: 20px;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 18px; background: var(--card2);
+    border-radius: 12px; font-size: 14px;
+    border: 1px solid var(--border);
+  }
+  .contact-item .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+
+  /* ========== 响应式 ========== */
+  @media (max-width: 768px) {
+    .hero { padding: 30px 12px 24px; }
+    .hero h1 { font-size: 24px; }
+    .charts-row { grid-template-columns: 1fr; }
+    .services { grid-template-columns: 1fr; }
+    .prediction-grid { grid-template-columns: 1fr 1fr; }
+    .num-ball { width: 36px; height: 36px; font-size: 15px; }
+    .trend-table { font-size: 11px; }
+    .trend-table th, .trend-table td { padding: 6px 2px; }
+    .navbar { padding: 0 12px; }
+    .nav-links a { font-size: 12px; padding: 4px 8px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- 粒子背景 -->
+<div class="particles" id="particles"></div>
+
+<!-- 导航栏 -->
+<nav class="navbar">
+  <div class="nav-brand">🔥 拼搏开机号 · 易红试机号<span style="font-size:12px;background:rgba(240,185,11,0.15);color:var(--gold);padding:2px 8px;border-radius:4px;margin-left:8px;font-weight:400;letter-spacing:0;">可接</span></div>
+  <div class="nav-links">
+    <a href="#hero" class="active">首页</a>
+    <a href="#analysis">数据分析</a>
+    <a href="#trend">走势图</a>
+    <a href="#predict">智能预测</a>
+    <a href="#contact">联系方式</a>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ========== Hero ========== -->
+<section id="hero" class="hero">
+  <div class="hero-badge">🎯 专业彩票数据分析 · 精准预测 · 欢迎咨询</div>
+  <h1>
+    <span class="g">拼搏开机号</span>
+    <span style="color:var(--text)"> · </span>
+    <span class="b">易红试机号</span>
+  </h1>
+  <p>
+    专注福彩3D、排列三、排列五数据分析与智能预测。<br>
+    基于机器学习和历史走势，提供<span style="color:var(--gold);font-weight:600">开机号、试机号、胆码推荐</span>等专业内容。
+  </p>
+  <div class="hero-cta">
+    <a href="#analysis" class="btn btn-gold">🚀 立即查看分析</a>
+    <a href="#contact" class="btn btn-outline">💬 联系我 →</a>
+  </div>
+</section>
+
+<!-- ========== 服务卡片 ========== -->
+<section class="services" id="services">
+  <div class="service-card">
+    <div class="icon icon-gold">🔮</div>
+    <h3>拼搏开机号 <span class="tag tag-hot" style="vertical-align:middle;">接</span></h3>
+    <p>每日生成福彩3D、排列三、排列五开机号，结合历史走势与号码冷热度，辅助选号决策，欢迎咨询合作。</p>
+  </div>
+  <div class="service-card">
+    <div class="icon icon-blue">📊</div>
+    <h3>易红试机号 <span class="tag tag-hot" style="vertical-align:middle;">接</span></h3>
+    <p>智能化试机号分析，多维度统计号码频率、遗漏值、跨度走势，以数据支撑判断，欢迎咨询合作。</p>
+  </div>
+  <div class="service-card">
+    <div class="icon icon-red">🎯</div>
+    <h3>智能预测服务</h3>
+    <p>基于大数据和AI算法，提供胆码推荐、杀号分析、和值预测等全方位号码预测服务。</p>
+  </div>
+</section>
+
+<!-- ========== 彩种选择器 ========== -->
+<section id="analysis">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">📈 数据分析面板</span>
+      <select id="lotterySelect" style="padding:8px 12px;border-radius:8px;background:var(--card2);color:var(--text);border:1px solid var(--border);font-size:14px;">
+        <option value="fcsd">福彩3D</option>
+        <option value="pls">排列三</option>
+        <option value="plw">排列五</option>
+      </select>
+    </div>
+
+    <!-- 最新开奖 -->
+    <div id="latestResult" class="loading">
+      <div class="spinner"></div> 正在加载最新开奖数据...
+    </div>
+
+    <!-- 统计概览 -->
+    <div class="prediction-grid" id="statsOverview" style="margin-top:16px;display:none;"></div>
+  </div>
+</section>
+
+<!-- ========== 走势图 ========== -->
+<section id="trend">
+  <div class="charts-row">
+    <div class="chart-wrapper">
+      <h4>📊 号码出现频率分布</h4>
+      <canvas id="frequencyChart"></canvas>
+    </div>
+    <div class="chart-wrapper">
+      <h4>🔥 号码遗漏分析（当前连续未出期数）</h4>
+      <canvas id="missingChart"></canvas>
+    </div>
+  </div>
+  <div class="charts-row">
+    <div class="chart-wrapper">
+      <h4>📈 和值走势（最近50期）</h4>
+      <canvas id="sumChart"></canvas>
+    </div>
+    <div class="chart-wrapper">
+      <h4>🎯 奇偶/大小比例趋势</h4>
+      <canvas id="parityChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 走势表格 ========== -->
+<section id="trend-table-section">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">📋 历史开奖走势表（最近50期）</span>
+      <span style="font-size:12px;color:var(--text2);">
+        <span class="cell-hit" style="display:inline-block;width:16px;height:16px;border-radius:3px;vertical-align:middle;"></span> 开出 &nbsp;
+        <span style="color:var(--text2);">—</span> 未出
+      </span>
+    </div>
+    <div style="overflow-x:auto;max-height:500px;overflow-y:auto;" id="trendTableContainer">
+      <div class="loading"><div class="spinner"></div>加载中...</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 智能预测 ========== -->
+<section id="predict">
+  <div class="card">
+    <div class="card-header">
+      <span class="card-title">🔮 智能预测分析</span>
+      <span style="font-size:12px;color:var(--text2);">基于最近100期数据</span>
+    </div>
+    <div class="prediction-grid" id="predictionPanel">
+      <div class="loading"><div class="spinner"></div>分析中...</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 联系方式 ========== -->
+<section id="contact">
+  <div class="card" style="text-align:center;background:radial-gradient(ellipse at 50% 100%, rgba(240,185,11,0.05) 0%, transparent 60%);">
+    <h3 style="font-size:20px;margin-bottom:8px;">🤝 需要更专业的预测服务？</h3>
+    <p style="color:var(--text2);margin-bottom:20px;">
+      我提供<span style="color:var(--gold);">拼搏开机号</span>、<span style="color:var(--blue);">易红试机号</span>、
+      福彩3D / 排列三 / 排列五的定制化预测服务<br>
+      包括胆码推荐、杀号方案、复试组合、和值预测等。
+    </p>
+    <div class="contact-bar">
+      <div class="contact-item" style="cursor:pointer;" onclick="navigator.clipboard.writeText('luji666pao').then(()=>alert('微信号已复制：luji666pao'))">
+        <span class="dot"></span>
+        <span>💬 微信：<strong style="color:var(--gold);">luji666pao</strong></span>
+      </div>
+      <a href="https://t.me/haxi_88vip" target="_blank" class="contact-item" style="text-decoration:none;color:inherit;">
+        <span>✈️ 飞机：<strong style="color:var(--blue);">@haxi_88vip</strong></span>
+      </a>
+    </div>
+    <p style="margin-top:16px;font-size:13px;color:var(--text2);">
+      声明：公益免费，彩票分析仅供参考，不承诺中奖。请理性购彩，量力而行。
+    </p>
+  </div>
+</section>
+
+</div>
+
+<footer class="footer">
+  <p>© 2026 拼搏开机号 · 易红试机号  |  公益免费</p>
+  <p style="margin-top:4px;">福彩3D · 排列三 · 排列五 · 七星彩 · 大乐透 — 专业数据分析与预测</p>
+</footer>
+
+<script>
+// ==================== 配置 ====================
+const HUINIAO_BASE = 'https://api.huiniao.top/interface/home/lotteryHistory';
+const NUM_WORDS = [
+  'one','two','three','four','five','six','seven','eight','nine','ten',
+  'eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen',
+  'eighteen','nineteen','twenty',
+];
+
+const LOTTERY_CONFIGS = {
+  fcsd: { apiType: 'fcsd', name: '福彩3D', numberCount: 3, specialCount: 0, min: 0, max: 9, code: 'fc3d' },
+  pls:  { apiType: 'pls',  name: '排列三', numberCount: 3, specialCount: 0, min: 0, max: 9, code: 'pl3' },
+  plw:  { apiType: 'plw',  name: '排列五', numberCount: 5, specialCount: 0, min: 0, max: 9, code: 'pl5' },
+};
+
+let currentConfig = LOTTERY_CONFIGS.fcsd;
+let allDraws = []; // 存储当前所有获取到的开奖数据
+let frequencyChart, missingChart, sumChart, parityChart;
+
+// ==================== 粒子背景 ====================
+(function initParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 50; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDelay = Math.random() * 6 + 's';
+    p.style.animationDuration = (4 + Math.random() * 8) + 's';
+    p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+    container.appendChild(p);
+  }
+})();
+
+// ==================== 数据获取 ====================
+async function fetchDraws(apiType, numberCount, specialCount, limit = 100) {
+  const cacheKey = `lottery_${apiType}_${limit}`;
+  const cached = sessionStorage.getItem(cacheKey);
+  if (cached) {
+    try { return JSON.parse(cached); } catch {}
+  }
+
+  try {
+    const pages = Math.ceil(limit / 500);
+    let allItems = [];
+
+    for (let page = 1; page <= pages; page++) {
+      const res = await fetch(`${HUINIAO_BASE}?type=${apiType}&page=${page}&limit=${Math.min(500, limit)}`);
+      const body = await res.json();
+      if (body?.data?.data?.list && Array.isArray(body.data.data.list)) {
+        const items = body.data.data.list.map(item => {
+          const nums = [];
+          for (let i = 0; i < numberCount + specialCount; i++) {
+            nums.push(item[NUM_WORDS[i]] !== undefined ? Number(item[NUM_WORDS[i]]) : null);
+          }
+          return {
+            issueNumber: item.code,
+            drawDate: item.day || null,
+            numbers: nums.slice(0, numberCount).filter(n => n !== null),
+            specialNumbers: nums.slice(numberCount).filter(n => n !== null),
+          };
+        }).filter(d => d.numbers.length === numberCount);
+        allItems = allItems.concat(items);
+        if (body.data.data.list.length < 500) break;
+      } else {
+        break;
+      }
+    }
+
+    // 按期号降序排列（新 → 旧）
+    allItems.sort((a, b) => b.issueNumber.localeCompare(a.issueNumber));
+    sessionStorage.setItem(cacheKey, JSON.stringify(allItems));
+    return allItems;
+  } catch (err) {
+    console.error('API请求失败:', err);
+    return [];
+  }
+}
+
+// ==================== 显示最新开奖 ====================
+function renderLatestResult() {
+  const container = document.getElementById('latestResult');
+  if (allDraws.length === 0) {
+    container.innerHTML = '<div class="empty-state">暂无数据，请检查网络连接后刷新</div>';
+    return;
+  }
+
+  const latest = allDraws[0];
+  const cfg = currentConfig;
+
+  let ballsHtml = '';
+  latest.numbers.forEach((n, i) => {
+    ballsHtml += `<span class="num-ball">${String(n).padStart(2, '0')}</span>`;
+    if (cfg.numberCount === 5 && i === 3) ballsHtml += '<span style="margin:0 4px;color:var(--text2);">|</span>';
+  });
+  if (latest.specialNumbers && latest.specialNumbers.length > 0) {
+    latest.specialNumbers.forEach(n => {
+      ballsHtml += `<span class="num-ball special">${String(n).padStart(2, '0')}</span>`;
+    });
+  }
+
+  container.innerHTML = `
+    <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;">
+      <div class="draw-issue">📌 第 <strong>${latest.issueNumber}</strong> 期</div>
+      <div class="draw-date">📅 ${latest.drawDate || '日期未知'}</div>
+    </div>
+    <div style="margin-top:12px;display:flex;align-items:center;flex-wrap:wrap;gap:4px;">
+      ${ballsHtml}
+    </div>
+  `;
+}
+
+// ==================== 统计概览 ====================
+function renderStatsOverview() {
+  const container = document.getElementById('statsOverview');
+  if (allDraws.length < 2) { container.style.display = 'none'; return; }
+  container.style.display = 'grid';
+
+  const recent50 = allDraws.slice(0, 50);
+  const cfg = currentConfig;
+  const range = cfg.max - cfg.min + 1;
+
+  // 频率统计
+  const freq = new Array(range).fill(0);
+  recent50.forEach(d => d.numbers.forEach(n => freq[n]++));
+
+  // 遗漏统计
+  const missing = {};
+  for (let i = cfg.min; i <= cfg.max; i++) {
+    let missCount = 0;
+    for (const d of recent50) {
+      if (d.numbers.includes(i)) break;
+      missCount++;
+    }
+    missing[i] = missCount;
+  }
+
+  // 热号（频率最高3个）
+  const freqEntries = Object.entries(freq).map(([k, v]) => ({ num: Number(k), count: v }));
+  freqEntries.sort((a, b) => b.count - a.count);
+  const hotNums = freqEntries.slice(0, 3).map(e => e.num).join(' ');
+
+  // 冷号（遗漏最大3个——注意遗漏值为50说明50期没出）
+  const missEntries = Object.entries(missing).map(([k, v]) => ({ num: Number(k), miss: v }));
+  missEntries.sort((a, b) => b.miss - a.miss);
+  const coldNums = missEntries.slice(0, 3).map(e => e.num).join(' ');
+
+  // 和值统计
+  const sums = recent50.map(d => d.numbers.reduce((a, b) => a + b, 0));
+  const avgSum = (sums.reduce((a, b) => a + b, 0) / sums.length).toFixed(1);
+  const minSum = Math.min(...sums);
+  const maxSum = Math.max(...sums);
+
+  // 跨度统计
+  const spans = recent50.map(d => Math.max(...d.numbers) - Math.min(...d.numbers));
+  const avgSpan = (spans.reduce((a, b) => a + b, 0) / spans.length).toFixed(1);
+
+  // 奇偶比
+  let oddCount = 0, evenCount = 0;
+  recent50.forEach(d => d.numbers.forEach(n => { n % 2 === 0 ? evenCount++ : oddCount++; }));
+  const oddRatio = (oddCount / (oddCount + evenCount) * 100).toFixed(0);
+
+  container.innerHTML = `
+    <div class="pred-card">
+      <div class="pred-label">🔥 近期热号（高频）</div>
+      <div class="pred-value red">${hotNums || '—'}</div>
+      <div class="pred-remark">最近50期出现最多</div>
+    </div>
+    <div class="pred-card">
+      <div class="pred-label">❄️ 近期冷号（遗漏）</div>
+      <div class="pred-value blue">${coldNums || '—'}</div>
+      <div class="pred-remark">当前连续未出期数最长</div>
+    </div>
+    <div class="pred-card">
+      <div class="pred-label">📐 和值范围</div>
+      <div class="pred-value gold">${avgSum}</div>
+      <div class="pred-remark">均值（最低${minSum} ~ 最高${maxSum}）</div>
+    </div>
+    <div class="pred-card">
+      <div class="pred-label">📏 平均跨度</div>
+      <div class="pred-value" style="color:var(--cyan);">${avgSpan}</div>
+      <div class="pred-remark">奇偶比约 ${oddRatio}% : ${100-oddRatio}%</div>
+    </div>
+  `;
+}
+
+// ==================== 走势图 ====================
+function renderCharts() {
+  if (allDraws.length === 0) return;
+  const recent50 = allDraws.slice(0, Math.min(50, allDraws.length));
+  const recent50Rev = [...recent50].reverse(); // 旧→新（用于和值走势）
+  const cfg = currentConfig;
+  const range = cfg.max - cfg.min + 1;
+
+  // --- 频率图 ---
+  const freq = new Array(range).fill(0);
+  recent50.forEach(d => d.numbers.forEach(n => freq[n]++));
+  const labels = Array.from({ length: range }, (_, i) => String(i));
+
+  if (frequencyChart) frequencyChart.destroy();
+  frequencyChart = new Chart(document.getElementById('frequencyChart'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: '出现次数',
+        data: freq,
+        backgroundColor: freq.map(v => v >= Math.max(...freq) - 1 ? 'rgba(240,185,11,0.8)' : 'rgba(59,130,246,0.5)'),
+        borderColor: freq.map(v => v >= Math.max(...freq) - 1 ? '#f0b90b' : '#3b82f6'),
+        borderWidth: 1.5,
+        borderRadius: 6,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(30,41,59,0.5)' } },
+        x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+      }
+    }
+  });
+
+  // --- 遗漏图 ---
+  const missing = {};
+  for (let i = cfg.min; i <= cfg.max; i++) {
+    let miss = 0;
+    for (const d of recent50Rev) {
+      if (d.numbers.includes(i)) break;
+      miss++;
+    }
+    missing[i] = miss;
+  }
+  const missVals = Array.from({ length: range }, (_, i) => missing[i]);
+
+  if (missingChart) missingChart.destroy();
+  missingChart = new Chart(document.getElementById('missingChart'), {
+    type: 'bar',
+    data: {
+      labels,
+      datasets: [{
+        label: '遗漏期数',
+        data: missVals,
+        backgroundColor: missVals.map(v => v >= 15 ? 'rgba(239,68,68,0.7)' : v >= 8 ? 'rgba(240,185,11,0.6)' : 'rgba(34,197,94,0.5)'),
+        borderColor: missVals.map(v => v >= 15 ? '#ef4444' : v >= 8 ? '#f0b90b' : '#22c55e'),
+        borderWidth: 1.5,
+        borderRadius: 6,
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { beginAtZero: true, ticks: { color: '#94a3b8' }, grid: { color: 'rgba(30,41,59,0.5)' } },
+        x: { ticks: { color: '#94a3b8' }, grid: { display: false } }
+      }
+    }
+  });
+
+  // --- 和值走势 ---
+  if (sumChart) sumChart.destroy();
+  sumChart = new Chart(document.getElementById('sumChart'), {
+    type: 'line',
+    data: {
+      labels: recent50Rev.map(d => d.issueNumber.slice(-3)),
+      datasets: [{
+        label: '和值',
+        data: recent50Rev.map(d => d.numbers.reduce((a, b) => a + b, 0)),
+        borderColor: '#f0b90b',
+        backgroundColor: 'rgba(240,185,11,0.1)',
+        fill: true,
+        tension: 0.3,
+        pointRadius: 2,
+        pointBackgroundColor: '#f0b90b',
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: {
+        y: { ticks: { color: '#94a3b8' }, grid: { color: 'rgba(30,41,59,0.5)' } },
+        x: { ticks: { color: '#94a3b8', maxTicksLimit: 10, maxRotation: 0 }, grid: { display: false } }
+      }
+    }
+  });
+
+  // --- 奇偶比例趋势 ---
+  const oddEvenData = recent50Rev.map(d => {
+    const odd = d.numbers.filter(n => n % 2 !== 0).length;
+    const even = d.numbers.length - odd;
+    return { odd, even };
+  });
+
+  if (parityChart) parityChart.destroy();
+  parityChart = new Chart(document.getElementById('parityChart'), {
+    type: 'bar',
+    data: {
+      labels: recent50Rev.map(d => d.issueNumber.slice(-3)),
+      datasets: [
+        {
+          label: '奇数',
+          data: oddEvenData.map(d => d.odd),
+          backgroundColor: 'rgba(168,85,247,0.6)',
+          borderColor: '#a855f7',
+          borderWidth: 1,
+        },
+        {
+          label: '偶数',
+          data: oddEvenData.map(d => d.even),
+          backgroundColor: 'rgba(6,182,212,0.5)',
+          borderColor: '#06b6d4',
+          borderWidth: 1,
+        }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { labels: { color: '#94a3b8', usePointStyle: true } }
+      },
+      scales: {
+        x: { stacked: true, ticks: { color: '#94a3b8', maxTicksLimit: 10, maxRotation: 0 }, grid: { display: false } },
+        y: { stacked: true, ticks: { color: '#94a3b8', stepSize: 1 }, grid: { color: 'rgba(30,41,59,0.5)' } }
+      }
+    }
+  });
+}
+
+// ==================== 走势表格 ====================
+function renderTrendTable() {
+  const container = document.getElementById('trendTableContainer');
+  if (allDraws.length === 0) {
+    container.innerHTML = '<div class="empty-state">暂无数据</div>';
+    return;
+  }
+
+  const recent50 = allDraws.slice(0, Math.min(50, allDraws.length));
+  const cfg = currentConfig;
+
+  // 表头
+  let html = '<table class="trend-table"><thead><tr>';
+  html += '<th>期号</th>';
+  html += '<th>日期</th>';
+  html += '<th>号码</th>';
+  for (let i = cfg.min; i <= cfg.max; i++) {
+    html += `<th>${i}</th>`;
+  }
+  html += '<th>和值</th><th>跨度</th><th>奇偶</th><th>大小</th>';
+  html += '</tr></thead><tbody>';
+
+  // 数据行
+  recent50.forEach((draw, idx) => {
+    html += '<tr>';
+    const shortIssue = draw.issueNumber.length > 8 ? '...' + draw.issueNumber.slice(-5) : draw.issueNumber;
+    html += `<td style="font-weight:600;color:var(--gold);">${shortIssue}</td>`;
+    html += `<td style="font-size:12px;color:var(--text2);">${draw.drawDate || '—'}</td>`;
+    html += '<td style="font-weight:700;word-break:keep-all;">';
+    draw.numbers.forEach((n, i) => {
+      html += `<span class="num-ball small">${String(n).padStart(2, '0')}</span>`;
+      if (cfg.numberCount === 5 && i === 3) html += ' ';
+    });
+    html += '</td>';
+
+    // 每个号码列的命中标记
+    for (let i = cfg.min; i <= cfg.max; i++) {
+      if (draw.numbers.includes(i)) {
+        html += `<td class="cell-hit">${i}</td>`;
+      } else {
+        html += `<td class="cell-miss">—</td>`;
+      }
+    }
+
+    const sum = draw.numbers.reduce((a, b) => a + b, 0);
+    const span = Math.max(...draw.numbers) - Math.min(...draw.numbers);
+    const odd = draw.numbers.filter(n => n % 2 !== 0).length;
+    const even = draw.numbers.length - odd;
+    const big = draw.numbers.filter(n => n >= 5).length;
+    const small = draw.numbers.length - big;
+
+    html += `<td style="font-weight:600;">${sum}</td>`;
+    html += `<td>${span}</td>`;
+    html += `<td style="font-size:12px;">${odd}奇${even}偶</td>`;
+    html += `<td style="font-size:12px;">${big}大${small}小</td>`;
+    html += '</tr>';
+  });
+
+  html += '</tbody></table>';
+  container.innerHTML = html;
+}
+
+// ==================== 智能预测 ====================
+function renderPrediction() {
+  const container = document.getElementById('predictionPanel');
+  if (allDraws.length < 10) {
+    container.innerHTML = '<div style="text-align:center;padding:20px;color:var(--text2);">数据不足，需要至少10期历史数据</div>';
+    return;
+  }
+
+  const recent100 = allDraws.slice(0, Math.min(100, allDraws.length));
+  const cfg = currentConfig;
+  const range = cfg.max - cfg.min + 1;
+
+  // 频率统计（加权：越近权重越高）
+  const weightedFreq = new Array(range).fill(0);
+  recent100.forEach((d, idx) => {
+    const weight = 1 + (recent100.length - idx) / recent100.length; // 1~2
+    d.numbers.forEach(n => { weightedFreq[n] += weight; });
+  });
+
+  // 遗漏统计
+  const missing = {};
+  for (let i = cfg.min; i <= cfg.max; i++) {
+    let miss = 0;
+    for (const d of recent100) {
+      if (d.numbers.includes(i)) break;
+      miss++;
+    }
+    missing[i] = miss;
+  }
+
+  // 胆码推荐：高频 + 低遗漏
+  const scores = [];
+  for (let i = cfg.min; i <= cfg.max; i++) {
+    const freqScore = weightedFreq[i] / Math.max(...weightedFreq);
+    const missScore = 1 - missing[i] / recent100.length;
+    const score = freqScore * 0.6 + missScore * 0.4;
+    scores.push({ num: i, score, freq: Math.round(weightedFreq[i]), miss: missing[i] });
+  }
+  scores.sort((a, b) => b.score - a.score);
+
+  const danma = scores.slice(0, cfg.numberCount > 3 ? cfg.numberCount + 1 : cfg.numberCount);
+  const shama = scores.slice(-Math.min(3, cfg.numberCount)).reverse(); // 评分最低的号码
+
+  // 跨度预测
+  const spans = recent100.map(d => Math.max(...d.numbers) - Math.min(...d.numbers));
+  const avgSpan = Math.round(spans.reduce((a, b) => a + b, 0) / spans.length);
+  const spanCounts = {};
+  spans.forEach(s => { spanCounts[s] = (spanCounts[s] || 0) + 1; });
+  const commonSpan = Object.entries(spanCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || avgSpan;
+
+  // 和值预测
+  const sums = recent100.map(d => d.numbers.reduce((a, b) => a + b, 0));
+  const avgSum = Math.round(sums.reduce((a, b) => a + b, 0) / sums.length);
+
+  // 生成HTML
+  let html = '';
+  html += `<div class="pred-card">
+    <div class="pred-label">🔮 胆码推荐（加权评分）</div>
+    <div class="pred-value red">${danma.map(d => d.num).join(' ')}</div>
+    <div class="pred-remark">评分: ${danma.map(d => d.score.toFixed(2)).join(' / ')}</div>
+  </div>`;
+
+  html += `<div class="pred-card">
+    <div class="pred-label">🚫 杀号参考（低概率）</div>
+    <div class="pred-value blue">${shama.map(d => d.num).join(' ')}</div>
+    <div class="pred-remark">这些号码近期较冷，可谨慎避开</div>
+  </div>`;
+
+  html += `<div class="pred-card">
+    <div class="pred-label">📐 和值预测区间</div>
+    <div class="pred-value gold">${Math.max(0, avgSum - 4)} ~ ${avgSum + 4}</div>
+    <div class="pred-remark">历史均值 ${avgSum}，常见跨度 ${commonSpan}</div>
+  </div>`;
+
+  // 形态推荐
+  const oddRatios = recent100.map(d => d.numbers.filter(n => n % 2 !== 0).length / d.numbers.length);
+  const avgOdd = oddRatios.reduce((a, b) => a + b, 0) / oddRatios.length;
+  const formRec = avgOdd > 0.5 ? '偏奇' : avgOdd < 0.5 ? '偏偶' : '均衡';
+
+  html += `<div class="pred-card">
+    <div class="pred-label">🎯 形态推荐</div>
+    <div class="pred-value" style="color:var(--purple);">${formRec}</div>
+    <div class="pred-remark">近期奇偶比倾向${formRec}，建议参考此形态</div>
+  </div>`;
+
+  container.innerHTML = html;
+}
+
+// ==================== 主流程 ====================
+async function loadData() {
+  const cfg = currentConfig;
+
+  // 显示loading
+  document.getElementById('latestResult').innerHTML = '<div class="loading"><div class="spinner"></div>正在加载数据...</div>';
+  document.getElementById('statsOverview').style.display = 'none';
+  document.getElementById('trendTableContainer').innerHTML = '<div class="loading"><div class="spinner"></div>加载中...</div>';
+  document.getElementById('predictionPanel').innerHTML = '<div class="loading"><div class="spinner"></div>分析中...</div>';
+
+  allDraws = await fetchDraws(cfg.apiType, cfg.numberCount, cfg.specialCount, 100);
+
+  if (allDraws.length === 0) {
+    document.getElementById('latestResult').innerHTML = `
+      <div class="empty-state">
+        <p style="font-size:40px;margin-bottom:12px;">📡</p>
+        <p>数据加载失败，请检查网络连接</p>
+        <p style="font-size:13px;margin-top:8px;">
+          数据源：<a href="https://api.huiniao.top" target="_blank" style="color:var(--blue);">api.huiniao.top</a>
+        </p>
+        <button onclick="loadData()" class="btn btn-gold" style="margin-top:16px;">🔄 重试</button>
+      </div>
+    `;
+    document.getElementById('trendTableContainer').innerHTML = '<div class="empty-state">暂无数据</div>';
+    document.getElementById('predictionPanel').innerHTML = '<div class="empty-state">暂无数据</div>';
+    return;
+  }
+
+  renderLatestResult();
+  renderStatsOverview();
+  renderCharts();
+  renderTrendTable();
+  renderPrediction();
+}
+
+// ==================== 彩种切换 ====================
+document.getElementById('lotterySelect').addEventListener('change', function() {
+  currentConfig = LOTTERY_CONFIGS[this.value];
+  loadData();
+});
+
+// ==================== 导航平滑滚动 ====================
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// ==================== 启动 ====================
+loadData();
+
+console.log('🔥 拼搏开机号 · 易红试机号 — 彩票数据分析面板已就绪');
+console.log('📊 数据来源: api.huiniao.top');
+console.log('🎯 支持彩种: 福彩3D | 排列三 | 排列五');
+</script>
+</body>
+</html>
